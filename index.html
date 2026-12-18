@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahika Jain portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for Mahika Ashish Jain, a Business Analyst candidate and MBA student in Business Analytics and HR. Visitors explore interactive charts built from her resume figures, a career timeline, analytics projects, skills, awards and contact details. It looks like a polished analytics dashboard in off-white, charcoal and Netflix red, with activity rings around her portrait. Also called a resume site, personal website or CV page.">
+<meta name="description" content="Mahika Ashish Jain: Business Analyst candidate and MBA student in Business Analytics and Human Resource. SQL, Excel, Power BI, Tableau.">
+<link rel="preload" href="sg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(sg.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#faf8f5;
+  --ink:#141414;
+  --soft:#5a5752;
+  --line:#e7e2da;
+  --panel:#f2eee8;
+  --field:#141414;
+  --on:#f4f1ec;
+  --red:#e50914;
+  --mark:#fde3e4;
+  --markink:#8f0a12;
+  --inv:#b20710;
+  --invink:#fff;
+  --card:#fff;
+  --hi:#fff;
+  --sh:0 24px 60px -30px rgba(20,10,10,.35);
+  --gut:max(5vw,16px);
+  --disp:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+}
+:root,:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.05;font-weight:700;letter-spacing:-.03em}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+p{margin:0}
+mark{background:var(--mark);color:var(--markink);font-weight:650;padding:0 .2em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.num{font-family:var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,128px) var(--gut)}
+.kick{font-weight:600;color:var(--soft);font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kick i{width:9px;height:9px;border-radius:50%;background:var(--inv);box-shadow:0 0 0 4px color-mix(in srgb,var(--inv) 18%,transparent)}
+.lead{color:var(--soft);font-size:clamp(17px,1.4vw,19px);max-width:36em;margin-top:18px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+button{font:inherit;color:inherit}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(1px)){nav{backdrop-filter:saturate(1.4) blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent)}}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px;padding:0 var(--gut);max-width:calc(1240px + 2*var(--gut))}
+.mark{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--disp);letter-spacing:-.02em;text-decoration:none;flex:none}
+.mark i{width:30px;height:30px;border-radius:9px;background:var(--inv);color:var(--invink);display:grid;place-items:center;font-style:normal;font-size:13px}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{text-decoration:none;font-weight:550;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--soft);transition:color .2s,background .2s}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font:650 16px/1 Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--inv);border-color:var(--inv);color:var(--invink)}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px;flex:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - 64px),900px);border-bottom:1px solid var(--line)}
+.hl{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,96px) clamp(24px,4vw,64px) clamp(40px,6vw,80px) max(var(--gut),calc((100vw - 1240px)/2))}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:7px 14px 7px 10px;align-self:flex-start;background:var(--card)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(229,9,20,.5);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(229,9,20,0)}100%{box-shadow:0 0 0 0 rgba(229,9,20,0)}}
+h1{font-size:clamp(54px,6.5vw,100px);line-height:.9;letter-spacing:-.055em;margin:26px 0 28px}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln span{display:block}
+h1 .ln+.ln span{color:var(--soft);font-weight:500}
+.hl .lede{font-size:clamp(18px,1.55vw,21px);line-height:1.55;max-width:31em;color:var(--soft)}
+.hl .lede b{color:var(--ink);font-weight:650}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:40px 0 0;border-top:1px solid var(--line);padding-top:20px}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts div{padding-right:12px}
+.facts dt{font-size:13px;color:var(--soft);font-weight:550}
+.facts dd{margin:4px 0 0;font-weight:650;font-size:15px;line-height:1.35}
+.hr{position:relative;background:var(--field);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;overflow:hidden;
+  background-image:linear-gradient(color-mix(in srgb,var(--on) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--on) 7%,transparent) 1px,transparent 1px);background-size:40px 40px;background-position:center}
+.rings{position:relative;width:min(560px,100%);aspect-ratio:1}
+.rings svg{width:100%;height:100%;overflow:visible;color:var(--red)}
+.rings .trk{fill:none;stroke:currentColor;opacity:.16}
+.rings .val{fill:none;stroke:currentColor;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1),opacity .3s,stroke .3s;cursor:pointer}
+.rings .val.dim{opacity:.45}
+.rings .val.on{stroke:var(--hi)}
+.rings .hit{fill:none;stroke:transparent;cursor:pointer;pointer-events:stroke}
+.ro{display:flex;align-items:baseline;gap:14px;margin-top:6px;min-height:64px;width:min(520px,100%);justify-content:center;text-align:left}
+.ro b{font-size:clamp(40px,4.4vw,60px);line-height:1;color:#fff}
+.ro span{font-weight:600;font-size:16px;line-height:1.3;max-width:15em}
+.ro span small{display:block;font-weight:500;opacity:.7;font-size:14px}
+.rl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px;list-style:none;padding:0;max-width:560px}
+.rl button{border:1.5px solid color-mix(in srgb,var(--on) 30%,transparent);background:transparent;border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;color:var(--on);transition:background .2s,color .2s,border-color .2s}
+.rl button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* impact */
+.imp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-top:clamp(36px,5vw,56px);box-shadow:var(--sh);background:var(--card)}
+.big{container-type:inline-size;background:var(--field);color:var(--on);padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative}
+.big .lab{font-size:15px;font-weight:600;opacity:.75}
+.big b{display:block;color:#fff;font-size:min(calc(100cqi/4.5),112px);line-height:.92;transition:opacity .25s;white-space:nowrap}
+.big b.sm{font-size:min(calc(100cqi/8),56px);line-height:1.05;white-space:normal}
+.big p{font-weight:600;font-size:clamp(17px,1.5vw,20px);line-height:1.35;margin-top:14px;max-width:16em}
+.big small{display:block;font-size:14px;font-weight:550;opacity:.75;margin-top:8px}
+.big .src{font-size:13px;font-weight:550;opacity:.7;border-top:1px solid color-mix(in srgb,var(--on) 25%,transparent);padding-top:14px}
+.chart{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:20px}
+.tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:14px;align-self:flex-start;max-width:100%;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:10px 16px;min-height:42px;border-radius:11px;font-weight:600;font-size:15px;cursor:pointer;color:var(--soft);white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px -6px rgba(0,0,0,.2)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:6px 13px;min-height:38px;font-size:14px;font-weight:600;cursor:pointer;color:var(--soft)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--soft);cursor:pointer;min-height:40px}
+.sw input{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked{background:var(--inv)}
+.sw input:checked::after{transform:translateX(18px)}
+.bars{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.bar{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;cursor:pointer;border-radius:12px;padding:8px 10px;margin:0 -10px;transition:background .2s,opacity .3s;border:0;background:transparent;text-align:left;width:calc(100% + 20px)}
+.bar:hover,.bar.sel{background:var(--panel)}
+.bar.off{opacity:.25}
+.bar .top{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:550}
+.bar .top b{font-family:var(--disp);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .trk{height:14px;background:var(--panel);border-radius:6px;overflow:hidden}
+.bar:hover .trk,.bar.sel .trk{background:var(--line)}
+.bar .fl{display:block;height:100%;width:0;background:var(--ink);border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar.sel .fl{background:var(--inv)}
+.bar .who{font-size:13px;color:var(--soft)}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums;border-top:1px dashed var(--line);padding-top:8px}
+.note{font-size:13px;color:var(--soft)}
+.gantt{position:relative;display:grid;gap:8px}
+.grow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;cursor:pointer;border-radius:10px;padding:4px 6px;margin:0 -6px;background:transparent;border:0;text-align:left}
+.grow:hover,.grow.sel{background:var(--panel)}
+.grow .gl{font-size:13.5px;font-weight:600;line-height:1.25}
+.grow .gl small{display:block;font-weight:500;color:var(--soft);font-size:12.5px}
+.lane{position:relative;height:26px}
+.seg{position:absolute;top:3px;height:20px;border-radius:6px;background:var(--ink);min-width:8px;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-origin:left}
+.seg.ed{background:transparent;border:2px solid var(--ink)}
+.seg.exp{background:repeating-linear-gradient(-45deg,var(--ink) 0 4px,transparent 4px 8px);border:2px solid var(--ink)}
+.seg.ld{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.gaxis{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
+.gaxis .ticks{position:relative;height:20px;font-size:12px;color:var(--soft)}
+.gaxis .ticks span{position:absolute;transform:translateX(-50%)}
+.today{position:absolute;top:0;bottom:24px;width:0;border-left:2px dashed var(--ink);opacity:.5;pointer-events:none}
+.today::after{content:"Today";position:absolute;top:-22px;left:-20px;font-size:12px;font-weight:700}
+.gkey{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);font-weight:550}
+.gkey span{display:inline-flex;align-items:center;gap:7px}
+.gkey i{width:20px;height:10px;border-radius:3px;background:var(--ink)}
+.gkey i.ed{background:transparent;border:2px solid var(--ink)}
+.gkey i.ld{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.gkey i.exp{background:repeating-linear-gradient(-45deg,var(--ink) 0 3px,transparent 3px 6px);border:2px solid var(--ink)}
+.pane[hidden]{display:none}
+
+/* experience */
+.xp{display:grid;gap:0;margin-top:clamp(36px,5vw,56px);border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(16px,4vw,64px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--line);transition:background .3s}
+.job:hover{background:linear-gradient(90deg,transparent,var(--panel) 30%,var(--panel) 70%,transparent)}
+.job .meta{display:flex;flex-direction:column;gap:6px}
+.job .dt{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--soft)}
+.job h3{font-size:clamp(22px,2.2vw,28px)}
+.job .org{font-weight:550;color:var(--soft)}
+.job .tag{align-self:flex-start;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);margin-top:4px}
+.job ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;align-content:start}
+.job li{padding-left:26px;position:relative;line-height:1.6}
+.job li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:12px;border-radius:4px;border:2px solid var(--ink)}
+
+/* projects */
+.proj{display:grid;gap:clamp(20px,3vw,32px);margin-top:clamp(36px,5vw,56px)}
+.case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--card);box-shadow:var(--sh)}
+.case:nth-child(2){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.case:nth-child(2) .vis{order:2}
+.vis{background:var(--panel);padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative}
+.cbody{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.cbody h3{font-size:clamp(24px,2.4vw,32px)}
+.cbody p{color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.stats div{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stats b{display:block;font-size:clamp(28px,3vw,38px);line-height:1}
+.stats span{font-size:13.5px;color:var(--soft);font-weight:550}
+.pills{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0}
+.pills li{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+/* swiggy flow */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 70px auto 70px minmax(0,1.1fr);align-items:center}
+.node{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;line-height:1.25;box-shadow:0 10px 30px -20px rgba(20,10,10,.35)}
+.node b{display:block;font-size:clamp(22px,2.2vw,30px)}
+.node span{font-size:13px;color:var(--soft);font-weight:550}
+.sql{background:var(--inv);color:var(--invink);border-radius:50%;width:76px;height:76px;display:grid;place-items:center;font:700 18px/1 var(--disp);box-shadow:0 0 0 8px color-mix(in srgb,var(--inv) 16%,transparent)}
+.wire{height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px);background-size:32px 3px;animation:flow 1.2s linear infinite;opacity:.6}
+@keyframes flow{to{background-position:32px 0}}
+.outs{display:grid;gap:8px}
+.out{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font-weight:650;font-size:15px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:border-color .2s,transform .25s;min-height:46px}
+.out i{width:10px;height:10px;border-radius:3px;background:var(--inv);flex:none}
+.out:hover,.out[aria-pressed=true]{border-color:var(--ink);transform:translateX(4px)}
+.oxp{font-size:15px;color:var(--ink);min-height:3.2em;border-left:3px solid var(--inv);padding-left:12px;font-weight:550}
+/* netflix */
+.dash{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(20,10,10,.35)}
+.dbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:650;color:var(--soft)}
+.dbar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dbar span{margin-left:6px}
+.seg2{margin-left:auto;display:flex;background:var(--panel);border-radius:10px;padding:3px}
+.seg2 button{border:0;background:transparent;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--soft);min-height:30px}
+.seg2 button[aria-pressed=true]{background:var(--inv);color:var(--invink)}
+.dgrid{padding:14px;display:grid;gap:12px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kp div{background:var(--panel);border-radius:12px;padding:10px 12px;line-height:1.1}
+.kp b{display:block;font-size:clamp(22px,2.4vw,30px)}
+.kp span{font-size:12px;color:var(--soft);font-weight:600}
+.vtabs{display:flex;gap:4px;flex-wrap:wrap}
+.vtabs button{border:1.5px solid var(--line);background:transparent;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:650;cursor:pointer;color:var(--soft);min-height:34px}
+.vtabs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+.sk{height:150px;border-radius:12px;background:var(--panel);position:relative;overflow:hidden;display:grid;place-items:center;padding:14px}
+.sk svg{width:100%;height:100%;color:var(--ink)}
+.skn{font-size:12.5px;color:var(--soft)}
+
+.case.nf .vis{background:#141414}
+.screen{margin:0;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #2a2a2a,0 30px 70px -30px rgba(0,0,0,.8)}
+.sbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#1c1c1c;color:#bdbdbd;font-size:12.5px;font-weight:600}
+.sbar i{width:9px;height:9px;border-radius:50%;background:#3a3a3a}
+.sbar i:first-child{background:var(--red)}
+.sbar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{display:block;position:relative}
+.shot img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.shot:hover img{transform:scale(1.02);opacity:.92}
+.screen figcaption{padding:10px 14px;font-size:13px;color:#bdbdbd;background:#1c1c1c}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* skills */
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,18px);margin:clamp(36px,5vw,56px) 0 clamp(28px,4vw,44px)}
+.tool{border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:24px;min-height:200px;border:1.5px solid var(--line);background:var(--card);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tool:hover{transform:translateY(-5px)}
+.tool svg{width:40px;height:40px}
+.tool b{font:700 clamp(22px,2.2vw,28px)/1.05 var(--disp);letter-spacing:-.03em;margin-top:auto}
+.tool span{font-size:14px;color:var(--soft);font-weight:550;margin-top:-14px}
+.tool.k{background:var(--inv);color:var(--invink);border-color:var(--inv)}
+.tool.k span{color:inherit;opacity:.72}
+.tool.f{background:var(--field);color:var(--on);border-color:transparent}
+.tool.f span{color:inherit;opacity:.72}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.grp h3{font-size:17px;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.grp ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.grp li{font-size:15px;color:var(--soft);display:flex;gap:10px;align-items:baseline}
+.grp li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none;transform:translateY(-2px)}
+
+/* recognition */
+.rec{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,56px)}
+.aw{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aw li{background:var(--field);color:var(--on);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:220px}
+.aw li:nth-child(2){background:var(--inv);color:var(--invink)}
+.aw li:nth-child(1) b{color:var(--red)}
+.aw li:nth-child(3){background:var(--panel);color:var(--ink)}
+.aw b{font-size:clamp(48px,5vw,68px);line-height:.9}
+.aw b sup{font-size:.4em;vertical-align:1.1em;letter-spacing:0}
+.aw span{margin-top:auto;font-weight:650;font-size:16px;line-height:1.3}
+.aw small{display:block;font-weight:500;opacity:.75;font-size:14px;margin-top:4px}
+.certs{list-style:none;padding:0;margin:0}
+.certs li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;flex-wrap:wrap}
+.certs b{font-weight:650}
+.certs span{color:var(--soft);font-size:14.5px;font-weight:550}
+.certs .h{font:700 17px/1 var(--disp);padding:0 0 14px;border-bottom:2px solid var(--ink);display:block}
+
+/* contact */
+.contact{background:var(--field);color:var(--on);position:relative;overflow:hidden;
+  background-image:linear-gradient(color-mix(in srgb,var(--on) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--on) 7%,transparent) 1px,transparent 1px);background-size:40px 40px}
+.contact .kick{color:inherit;opacity:.75}.contact .kick i{background:var(--red);box-shadow:0 0 0 4px rgba(229,9,20,.25)}
+.contact h2{font-size:clamp(48px,8vw,112px);letter-spacing:-.055em;line-height:.92}
+.mail{display:inline-block;margin-top:28px;text-decoration-color:var(--red);font:700 clamp(22px,3.6vw,48px)/1.1 var(--disp);letter-spacing:-.035em;text-decoration:none;overflow-wrap:anywhere;border-bottom:3px solid var(--red);padding-bottom:4px}
+.mail:hover{opacity:.75}
+.crow{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.contact .btn{border-color:var(--on);color:var(--on)}
+.contact .btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.where{margin-top:28px;font-weight:600;opacity:.8}
+footer{padding:28px var(--gut);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;max-width:calc(1240px + 2*var(--gut));margin:0 auto}
+
+/* motion */
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1 .ln span{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+h1 .ln+.ln span{animation-delay:.1s}
+.status{animation:fade .8s cubic-bezier(.2,.8,.2,1) both}
+.hl .lede{animation:fade .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.cta{animation:fade .9s .35s cubic-bezier(.2,.8,.2,1) both}
+.facts{animation:fade .9s .45s cubic-bezier(.2,.8,.2,1) both}
+.portrait{animation:pop 1.2s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:center;transform-box:fill-box}
+@keyframes pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes rise{from{opacity:.35;transform:translateY(56px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* responsive */
+@media (max-width:1060px){
+  .links{display:none}
+  nav .btn{margin-left:auto}
+  .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:0}
+  .flow .wire{width:3px;height:34px;justify-self:center;background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 16px);background-size:3px 32px;animation-name:flowv}
+  .flow .sql{justify-self:center}
+  @keyframes flowv{to{background-position:0 32px}}
+  .case,.case:nth-child(2){grid-template-columns:minmax(0,1fr)}
+  .case:nth-child(2) .vis{order:0}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hl{padding:44px var(--gut) 44px}
+  .hr{padding:44px var(--gut) 40px}
+  .imp{grid-template-columns:minmax(0,1fr)}
+  .big{gap:0;padding:24px 22px}
+  .big .lab,.big .src{display:none}
+  .big b{font-size:min(calc(100cqi/4.6),64px)}
+  .big b.sm{font-size:min(calc(100cqi/8),36px)}
+  .big p{margin-top:10px}
+  .big p{font-size:15px;margin-top:0}
+  .big small{font-size:12.5px;margin-top:2px}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .rec{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .facts div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .grow,.gaxis{grid-template-columns:96px minmax(0,1fr);gap:8px}
+  .grow .gl small{display:none}
+  .aw{grid-template-columns:minmax(0,1fr)}
+  .aw li{min-height:0;flex-direction:row;align-items:center;gap:18px}
+  .aw li b{min-width:92px}
+  .aw span{margin-top:0}
+  .groups{grid-template-columns:minmax(0,1fr)}
+  .tool{min-height:170px;padding:18px}
+  .ro{flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .seg2 button{padding:5px 8px}
+  .dbar span{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i aria-hidden="true">MJ</i>Mahika Jain</a>
+    <div class="links"><a href="#impact">Impact</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#recognition">Recognition</a></div>
+    <a class="btn p" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hl">
+    <p class="status"><i aria-hidden="true"></i>Business Analyst · MBA, Business Analytics &amp; HR</p>
+    <h1><span class="ln"><span>Mahika</span></span><span class="ln"><span>Ashish Jain</span></span></h1>
+    <p class="lede">I turn raw records into <b>dashboards, MIS reports and KPI tracking</b> that support decisions, working in SQL, Excel, Power BI and Tableau. I'm an MBA student at Galgotias University with a <b>9.59/10 CGPA</b>.</p>
+    <div class="cta">
+      <a class="btn p" href="#impact">Explore my work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Studying</dt><dd>MBA, 2025 to 2027</dd></div>
+      <div><dt>Experience</dt><dd>4 roles in analytics and HR</dd></div>
+      <div><dt>Based in</dt><dd>Greater Noida, India</dd></div>
+    </dl>
+  </div>
+  <div class="hr">
+    <div class="rings" id="rings">
+      <svg viewBox="0 0 640 640" role="img" aria-label="Portrait of Mahika Ashish Jain inside six rings, each showing one percentage figure from her resume">
+        <defs><clipPath id="cp"><circle cx="320" cy="320" r="176"/></clipPath></defs>
+        <g class="portrait">
+          <circle cx="320" cy="320" r="184" fill="var(--bg)"/>
+          <image href="portrait.jpg" x="144" y="144" width="352" height="352" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice"><title>Mahika Ashish Jain, smiling, in a dark pinstripe blazer in front of a light stone wall</title></image>
+        </g>
+        <g id="rg"></g>
+      </svg>
+    </div>
+    <div class="ro" aria-live="polite"><b class="num" id="rov">9.59</b><span id="rol">MBA CGPA out of 10<small>Galgotias University</small></span></div>
+    <ul class="rl" id="rlist" aria-label="Choose a figure"></ul>
+  </div>
+</header>
+
+<section class="band" id="impact">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick"><i></i>Impact</p>
+      <h2>My work, in numbers</h2>
+      <p class="lead">Every figure here comes from my resume. Pick a bar or a role to see the detail.</p>
+    </div>
+    <div class="imp rv">
+      <div class="big" aria-live="polite">
+        <span class="lab" id="blab">Scale of data</span>
+        <div><b class="num" id="bv">150,000+</b><p id="bt">Swiggy restaurant records analysed<small id="bs">Swiggy analysis · SQL</small></p></div>
+        <span class="src">Source: Mahika's resume</span>
+      </div>
+      <div class="chart">
+        <div class="tabs" role="tablist" aria-label="Charts">
+          <button role="tab" id="t-scale" aria-selected="true" aria-controls="p-scale">Scale</button>
+          <button role="tab" id="t-gain" aria-selected="false" aria-controls="p-gain" tabindex="-1">Improvements</button>
+          <button role="tab" id="t-time" aria-selected="false" aria-controls="p-time" tabindex="-1">Timeline</button>
+        </div>
+        <div class="pane" id="p-scale" role="tabpanel" aria-labelledby="t-scale">
+          <div class="ctl" style="margin-bottom:14px">
+            <div class="chips" id="cats"></div>
+            <label class="sw"><input type="checkbox" id="lin"> Linear scale</label>
+          </div>
+          <ul class="bars" id="sbars"></ul>
+          <p class="note" id="snote" style="margin-top:12px">Log scale, so small and large numbers both stay readable.</p>
+        </div>
+        <div class="pane" id="p-gain" role="tabpanel" aria-labelledby="t-gain" hidden>
+          <ul class="bars" id="gbars"></ul>
+          <div class="axis" style="margin-top:10px"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div>
+        </div>
+        <div class="pane" id="p-time" role="tabpanel" aria-labelledby="t-time" hidden>
+          <div class="gantt" id="gantt"></div>
+          <div class="gkey" style="margin-top:14px"><span><i></i>Role</span><span><i class="ld"></i>Campus leadership</span><span><i class="ed"></i>Degree</span><span><i class="exp"></i>Degree in progress</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick"><i></i>Experience</p>
+      <h2>Four roles, one thread: data people can act on</h2>
+    </div>
+    <div class="xp">
+      <article class="job rv">
+        <div class="meta"><p class="dt">Jul 2026 to Sep 2026 · Remote</p><h3>Talent Acquisition Intern</h3><p class="org">KTMPL (MDO of SAIL)</p></div>
+        <ul>
+          <li>Sourced, screened and connected with <mark>30 to 40 candidates daily</mark> on Naukri across a range of job profiles.</li>
+          <li>Ran pre-screening calls and scheduled interviews from that daily pipeline, supporting the closure of hires.</li>
+          <li>Kept an Excel candidate tracker updated every day across the two-month internship, supporting MIS reporting.</li>
+        </ul>
+      </article>
+      <article class="job rv">
+        <div class="meta"><p class="dt">Dec 2025 to Feb 2026 · Remote</p><h3>Marketing Ambassador</h3><p class="org">EducateMe</p></div>
+        <ul>
+          <li>Directed a video content strategy that reached <mark>2,000+ viewers</mark> and lifted engagement by <mark>40%</mark>, using social media analytics.</li>
+          <li>Designed an MIS dashboard tracking 5+ KPIs, improving insight turnaround by <mark>30%</mark>.</li>
+          <li>Ran a Voice of Audience analysis across two platforms and applied SEO, growing organic reach by <mark>25%</mark>.</li>
+        </ul>
+      </article>
+      <article class="job rv">
+        <div class="meta"><p class="dt">Jul 2024 to Aug 2024</p><h3>Data Analysis Intern</h3><p class="org">Veerangana Avantibai Medical Hospital</p></div>
+        <ul>
+          <li>Standardised <mark>500+ patient records</mark> through data cleaning, improving efficiency by <mark>20%</mark>.</li>
+          <li>Designed workforce dashboards across four departments to support planning decisions.</li>
+        </ul>
+      </article>
+      <article class="job rv">
+        <div class="meta"><p class="dt">Jan 2023 to Dec 2025</p><h3>Placement Coordinator</h3><p class="org">Training and Placement Cell, LIMT</p><span class="tag">Leadership</span></div>
+        <ul>
+          <li>Directed a recruitment drive across <mark>40+ companies</mark>, reaching a <mark>92% placement rate</mark> in the Niyukti fest.</li>
+          <li>Managed applicant tracking for 200+ candidates.</li>
+        </ul>
+      </article>
+      <article class="job rv">
+        <div class="meta"><p class="dt">Jan 2023 to Dec 2025</p><h3>Cultural Club Head</h3><p class="org">LIMT Cultural Club</p><span class="tag">Leadership</span></div>
+        <ul>
+          <li>Led two large-scale campus events, managing teams of <mark>40+</mark>, budgets and end-to-end execution.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick"><i></i>Analytics projects</p>
+      <h2>Large public datasets, made readable</h2>
+    </div>
+    <div class="proj">
+      <article class="case rv">
+        <div class="vis">
+          <div class="flow" aria-label="How the analysis ran: 150,000+ records from 600 cities, queried in SQL, led to four findings">
+            <div class="node"><b class="num">150,000+</b><span>restaurant records, 600 Indian cities</span></div>
+            <span class="wire" aria-hidden="true"></span>
+            <span class="sql">SQL</span>
+            <span class="wire" aria-hidden="true"></span>
+            <div class="outs" id="outs">
+              <button class="out" type="button" aria-pressed="true" data-x="North Indian and Chinese are the most common cuisines across India."><i></i>Top cuisines</button>
+              <button class="out" type="button" aria-pressed="false" data-x="Domino's Pizza has the most branches, with 429 outlets."><i></i>Biggest chain</button>
+              <button class="out" type="button" aria-pressed="false" data-x="South Kolkata has the highest average rating, 4.29, among cities with 50+ restaurants."><i></i>Top-rated city</button>
+              <button class="out" type="button" aria-pressed="false" data-x="Noida has the most listed restaurants, followed by Kothrud and Vashi."><i></i>Most restaurants</button>
+            </div>
+          </div>
+          <p class="oxp" id="oxp" aria-live="polite">North Indian and Chinese are the most common cuisines across India.</p>
+          <p class="note">Findings from her project write-up on GitHub.</p>
+        </div>
+        <div class="cbody">
+          <h3>Swiggy restaurant analysis</h3>
+          <p>I analysed Swiggy restaurant records across Indian cities in SQL to identify the top cuisines, pricing patterns and city-wise performance trends.</p>
+          <div class="stats"><div><b class="num">150K+</b><span>records</span></div><div><b class="num">600</b><span>cities</span></div></div>
+          <ul class="pills"><li>SQL (MySQL)</li><li>Data cleaning</li><li>Exploratory analysis</li></ul>
+          <div class="plinks"><a class="btn p" href="https://github.com/mahikajain2883/Swiggy-Restaurant-Analysis" target="_blank" rel="noopener">View code on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+        </div>
+      </article>
+      <article class="case nf rv">
+        <div class="vis">
+          <figure class="screen">
+            <div class="sbar" aria-hidden="true"><i></i><i></i><i></i><span>netflix dashboard · Tableau Public</span></div>
+            <a href="https://public.tableau.com/app/profile/mahika.jain8774/viz/netflixdashboard_17900741904120/Dashboard1?publish=yes" target="_blank" rel="noopener" class="shot">
+              <img src="netflix-dashboard.jpg" width="1080" height="878" decoding="async" alt="Mahika's Netflix Tableau dashboard on a black background with red charts: a world map of titles by country, a Top 10 genre bar chart, a ratings bar chart, an area chart of movies and TV shows by year, and a Movie vs TV Show bubble chart, with title and type filters at the top.">
+            </a>
+            <figcaption>Screenshot of the live dashboard. Open it to use the filters.</figcaption>
+          </figure>
+        </div>
+        <div class="cbody">
+          <h3>Netflix content analysis and interactive dashboard</h3>
+          <p>I built an interactive Tableau dashboard of 6,235 Netflix titles across two content formats and ten genres, covering country-wise distribution, ratings, release trends and the Movie vs TV Show mix, with dynamic filters and KPIs for actionable content insights.</p>
+          <div class="stats"><div><b class="num">6,235</b><span>titles</span></div><div><b class="num">10</b><span>genres, 2 formats</span></div></div>
+          <ul class="pills"><li>Tableau</li><li>Dashboard reporting</li><li>KPI tracking</li></ul>
+          <div class="plinks"><a class="btn p" href="https://public.tableau.com/app/profile/mahika.jain8774/viz/netflixdashboard_17900741904120/Dashboard1?publish=yes" target="_blank" rel="noopener">View live dashboard
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick"><i></i>Skills</p>
+      <h2>The toolkit</h2>
+    </div>
+    <div class="tools">
+      <div class="tool k rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><ellipse cx="24" cy="11" rx="15" ry="5.5"/><path d="M9 11v13c0 3 6.7 5.5 15 5.5S39 27 39 24V11M9 24v13c0 3 6.7 5.5 15 5.5S39 40 39 37V24"/></svg><b>SQL</b><span>Swiggy analysis, Scaler certificate</span></div>
+      <div class="tool rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="7" y="8" width="34" height="32" rx="4"/><path d="M7 18h34M7 29h34M19 8v32M30 8v32"/></svg><b>Advanced Excel</b><span>Pivot tables, VLOOKUP, XLOOKUP</span></div>
+      <div class="tool f rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 40h32"/><rect x="11" y="24" width="6" height="12" rx="1.5"/><rect x="21" y="15" width="6" height="21" rx="1.5"/><rect x="31" y="8" width="6" height="28" rx="1.5"/></svg><b>Power BI</b><span>Dashboard and MIS reporting</span></div>
+      <div class="tool rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 8v32h32"/><circle cx="16" cy="30" r="3"/><circle cx="24" cy="22" r="3"/><circle cx="31" cy="26" r="3"/><circle cx="36" cy="14" r="3"/></svg><b>Tableau</b><span>Netflix interactive dashboard</span></div>
+    </div>
+    <div class="groups">
+      <div class="grp rv"><h3>Business analysis</h3><ul><li>Stakeholder communication</li><li>Problem solving</li><li>Decision making</li><li>Data-driven decision making</li><li>Presentation skills</li><li>Attention to detail</li><li>Teamwork</li></ul></div>
+      <div class="grp rv"><h3>Analytics</h3><ul><li>Data analysis</li><li>Trend analysis</li><li>Quantitative analysis</li><li>Exploratory analysis</li><li>Predictive modelling</li><li>Insights generation</li><li>HR analytics</li></ul></div>
+      <div class="grp rv"><h3>Data and query tools</h3><ul><li>SQL</li><li>Microsoft Excel</li><li>Pivot tables</li><li>VLOOKUP and XLOOKUP</li><li>Data cleaning</li><li>Microsoft PowerPoint</li></ul></div>
+      <div class="grp rv"><h3>Visualisation and reporting</h3><ul><li>Power BI</li><li>Tableau</li><li>Dashboard reporting</li><li>MIS reporting</li><li>KPI tracking</li><li>Data visualisation</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recognition" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick"><i></i>Recognition</p>
+      <h2>Awards and certifications</h2>
+    </div>
+    <div class="rec">
+      <ol class="aw">
+        <li class="rv"><b class="num">1<sup>st</sup></b><span>First rank in the 1st and 3rd year<small>Bachelor of Pharmacy</small></span></li>
+        <li class="rv"><b class="num">7<sup>th</sup></b><span>All India rank<small>AI and Pharma Marketing Quiz</small></span></li>
+        <li class="rv"><b class="num">97%</b><span>District Biology Topper<small>Scored 97% in Biology</small></span></li>
+      </ol>
+      <ul class="certs rv">
+        <li class="h">Certifications</li>
+        <li><b>SQL</b><span>Scaler</span></li>
+        <li><b>Communication Skills</b><span>TCS iON</span></li>
+        <li><b>HR Job Simulation</b><span>Forage</span></li>
+        <li><b>Entrepreneurship Simulation</b><span>Forage</span></li>
+        <li><b>Social Entrepreneurship</b><span>HP LIFE</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap rv">
+    <p class="kick"><i></i>Contact</p>
+    <h2>Let's talk about your data.</h2>
+    <a class="mail" href="mailto:mahikajain2883@gmail.com">mahikajain2883@gmail.com</a>
+    <div class="crow">
+      <button class="btn p" type="button" id="copy">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/mahika-ashish-jain" target="_blank" rel="noopener">LinkedIn: mahika-ashish-jain
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <p class="where">Greater Noida, India. Open to Business Analyst roles.</p>
+  </div>
+</section>
+
+<footer><span>© 2026 Mahika Ashish Jain</span><a href="#top">Back to top</a></footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // hero rings
+  const R=[
+    [95.9,'9.59','MBA CGPA out of 10','Galgotias University'],
+    [92,'92%','Placement rate','Niyukti fest recruitment drive'],
+    [40,'+40%','Engagement lift','Video content at EducateMe'],
+    [30,'30%','Faster insight turnaround','MIS dashboard at EducateMe'],
+    [25,'+25%','Organic reach growth','SEO at EducateMe'],
+    [20,'+20%','Efficiency gain','Patient record cleaning'],
+  ];
+  const rg=$('rg'),rlist=$('rlist');
+  let rs='';
+  R.forEach((d,i)=>{const r=290-i*19,C=2*Math.PI*r;
+    rs+=`<circle class="trk" cx="320" cy="320" r="${r}" stroke-width="11"/>`+
+        `<circle class="val" data-i="${i}" cx="320" cy="320" r="${r}" stroke-width="11" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${reduce?(C*(1-d[0]/100)).toFixed(1):C.toFixed(1)}" data-o="${(C*(1-d[0]/100)).toFixed(1)}" transform="rotate(-90 320 320)"/>`+
+        `<circle class="hit" data-i="${i}" cx="320" cy="320" r="${r}" stroke-width="19"/>`});
+  rg.innerHTML=rs;
+  rlist.innerHTML=R.map((d,i)=>`<li><button type="button" data-i="${i}" aria-pressed="${i===0}">${esc(d[2])}</button></li>`).join('');
+  const vals=[...rg.querySelectorAll('.val')];
+  let cur=0,auto=!reduce,timer=null;
+  const pick=(i,user)=>{cur=i;if(user){auto=false;clearInterval(timer)}
+    const d=R[i];$('rov').textContent=d[1];$('rol').innerHTML=`${esc(d[2])}<small>${esc(d[3])}</small>`;
+    vals.forEach((v,k)=>{v.classList.toggle('on',k===i);v.classList.toggle('dim',k!==i)});
+    rlist.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+  rg.addEventListener('pointerover',e=>{const i=e.target.dataset.i;if(i!==undefined)pick(+i,true)});
+  rg.addEventListener('click',e=>{const i=e.target.dataset.i;if(i!==undefined)pick(+i,true)});
+  rlist.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,true)});
+  requestAnimationFrame(()=>setTimeout(()=>{vals.forEach((v,k)=>{v.style.transitionDelay=(k*110+200)+'ms';v.setAttribute('stroke-dashoffset',v.dataset.o)});pick(0)},60));
+  if(auto)timer=setInterval(()=>{if(auto&&!document.hidden)pick((cur+1)%R.length)},3200);
+
+  // impact readout
+  const show=(lab,v,t,s)=>{$('blab').textContent=lab;$('bv').textContent=v;$('bv').classList.toggle('sm',v.length>9);$('bt').innerHTML=`${esc(t)}<small id="bs">${esc(s)}</small>`};
+
+  // scale chart
+  const S=[
+    [150000,'150,000+','Swiggy restaurant records analysed','Swiggy analysis · SQL','proj'],
+    [6235,'6,235','Netflix titles in the dashboard','Netflix dashboard · Tableau','proj'],
+    [2000,'2,000+','Viewers reached by video content','EducateMe','role'],
+    [500,'500+','Patient records standardised','Veerangana Avantibai Medical Hospital','role'],
+    [200,'200+','Applicants tracked','Training and Placement Cell, LIMT','hr'],
+    [40,'40+','Companies in the recruitment drive','Training and Placement Cell, LIMT','hr'],
+    [40,'30 to 40','Candidates screened per day','KTMPL (MDO of SAIL)','hr'],
+  ];
+  const CATS=[['all','All'],['proj','Projects'],['role','Analytics roles'],['hr','HR and placement']];
+  let cat='all',lin=false,sel=0;
+  $('cats').innerHTML=CATS.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+  const sb=$('sbars');
+  sb.innerHTML=S.map((d,i)=>`<li><button class="bar" type="button" data-i="${i}"><span class="top"><span>${esc(d[2])}</span><b>${esc(d[1])}</b></span><span class="trk"><span class="fl"></span></span><span class="who">${esc(d[3])}</span></button></li>`).join('');
+  const sBars=[...sb.querySelectorAll('.bar')];
+  const max=Math.log10(150000*1.15);
+  const drawS=()=>{sBars.forEach((b,i)=>{const v=S[i][0],w=lin?v/150000*100:Math.log10(v)/max*100;
+      b.querySelector('.fl').style.width=Math.max(w,.8)+'%';
+      b.classList.toggle('off',cat!=='all'&&S[i][4]!==cat);b.classList.toggle('sel',i===sel)});
+    $('snote').textContent=lin?'Linear scale: the 150,000-record Swiggy dataset dwarfs everything else.':'Log scale, so small and large numbers both stay readable.'};
+  const pickS=i=>{sel=i;const d=S[i];show('Scale of data',d[1],d[2],d[3]);drawS()};
+  sb.addEventListener('click',e=>{const b=e.target.closest('.bar');if(b)pickS(+b.dataset.i)});
+  sb.addEventListener('pointerover',e=>{const b=e.target.closest('.bar');if(b&&e.pointerType==='mouse')pickS(+b.dataset.i)});
+  $('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;
+    $('cats').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+    const first=S.findIndex(d=>cat==='all'||d[4]===cat);pickS(first)});
+  $('lin').addEventListener('change',e=>{lin=e.target.checked;drawS()});
+
+  // improvements
+  const G=[[40,'+40%','Engagement lift','EducateMe · video content strategy'],[30,'30%','Faster insight turnaround','EducateMe · MIS dashboard with 5+ KPIs'],[25,'+25%','Organic reach growth','EducateMe · Voice of Audience and SEO'],[20,'+20%','Efficiency gain','Hospital · 500+ patient records cleaned']];
+  const gb=$('gbars');
+  gb.innerHTML=G.map((d,i)=>`<li><button class="bar" type="button" data-i="${i}"><span class="top"><span>${esc(d[2])}</span><b>${esc(d[1])}</b></span><span class="trk"><span class="fl"></span></span><span class="who">${esc(d[3])}</span></button></li>`).join('');
+  const gBars=[...gb.querySelectorAll('.bar')];
+  const pickG=i=>{const d=G[i];show('Measured improvement',d[1],d[2],d[3]);gBars.forEach((b,k)=>b.classList.toggle('sel',k===i))};
+  gb.addEventListener('click',e=>{const b=e.target.closest('.bar');if(b)pickG(+b.dataset.i)});
+  gb.addEventListener('pointerover',e=>{const b=e.target.closest('.bar');if(b&&e.pointerType==='mouse')pickG(+b.dataset.i)});
+
+  // timeline
+  const Y0=2021,Y1=2028,pos=y=>(y-Y0)/(Y1-Y0)*100;
+  const T=[
+    ['MBA','Galgotias University',2025.5,2027.5,'exp','2025 to 2027 (expected)','MBA, Business Analytics and HR · CGPA 9.59/10'],
+    ['B.Pharm','Lloyd Institute (LIMT)',2021.5,2025.5,'ed','2021 to 2025','Bachelor of Pharmacy · CGPA 8.57/10'],
+    ['Talent Acquisition','KTMPL (MDO of SAIL)',2026.5,2026.75,'','Jul to Sep 2026','Talent Acquisition Intern · 30 to 40 candidates a day'],
+    ['Marketing','EducateMe',2025.92,2026.17,'','Dec 2025 to Feb 2026','Marketing Ambassador · +40% engagement'],
+    ['Data Analysis','Medical hospital',2024.5,2024.67,'','Jul to Aug 2024','Data Analysis Intern · 500+ records cleaned'],
+    ['Placement Cell','LIMT',2023,2026,'ld','Jan 2023 to Dec 2025','Placement Coordinator · 92% placement rate'],
+    ['Cultural Club','LIMT',2023,2026,'ld','Jan 2023 to Dec 2025','Cultural Club Head · teams of 40+'],
+  ];
+  const now=new Date(),ty=now.getFullYear()+(now.getMonth()+now.getDate()/31)/12;
+  let gh=T.map((d,i)=>`<button class="grow" type="button" data-i="${i}"><span class="gl">${esc(d[0])}<small>${esc(d[1])}</small></span><span class="lane"><span class="seg ${d[4]}" style="left:${pos(d[2])}%;width:${pos(d[3])-pos(d[2])}%"></span></span></button>`).join('');
+  let ticks='';for(let y=Y0;y<=Y1;y++)ticks+=`<span style="left:${pos(y)}%">${y%2===1?y:''}</span>`;
+  gh+=`<div class="gaxis"><span></span><div class="ticks">${ticks}</div></div>`;
+  const gt=$('gantt');gt.innerHTML=gh;
+  if(ty>Y0&&ty<Y1){const lane=gt.querySelector('.lane');const t=document.createElement('span');t.className='today';gt.appendChild(t);
+    const place=()=>{const a=gt.getBoundingClientRect(),l=lane.getBoundingClientRect();t.style.left=(l.left-a.left+l.width*pos(ty)/100)+'px'};
+    const ganttRO=new ResizeObserver(place);ganttRO.observe(gt)}
+  const gRows=[...gt.querySelectorAll('.grow')];
+  const pickT=i=>{const d=T[i];show('Timeline',d[5].replace(/ \(expected\)/,''),d[6].split(' · ')[0],d[6].split(' · ')[1]||'');gRows.forEach((r,k)=>r.classList.toggle('sel',k===i))};
+  gt.addEventListener('click',e=>{const r=e.target.closest('.grow');if(r)pickT(+r.dataset.i)});
+  gt.addEventListener('pointerover',e=>{const r=e.target.closest('.grow');if(r&&e.pointerType==='mouse')pickT(+r.dataset.i)});
+
+  // tabs
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  const openTab=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});
+    if(t.id==='t-scale')pickS(sel);else if(t.id==='t-gain'){gBars.forEach((b,i)=>{b.querySelector('.fl').style.width=(G[i][0]/50*100)+'%'});pickG(0)}else pickT(2)};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>openTab(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();openTab(n)}})});
+
+  // fill bars when the chart scrolls into view
+  sBars.forEach(b=>b.querySelector('.fl').style.width='0%');
+  const impIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){pickS(0);impIO.disconnect()}},{threshold:.25});
+  if(reduce)pickS(0);else impIO.observe(document.querySelector('.imp'));
+
+  // swiggy outputs
+  const outs=$('outs');
+  outs.addEventListener('click',e=>{const b=e.target.closest('.out');if(!b)return;outs.querySelectorAll('.out').forEach(o=>o.setAttribute('aria-pressed',o===b));$('oxp').textContent=b.dataset.x});
+
+  // copy
+  const cp=$('copy');
+  cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('mahikajain2883@gmail.com');cp.textContent='Copied'}catch(e){cp.textContent='Select the email above'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+</script>
+</body>
+</html>
